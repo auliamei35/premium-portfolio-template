@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & OpenGraph Meta Tags (Diisi dinamis oleh JS) -->
+  <title>Premium Freelancer Portfolio Template</title>
+  <meta name="description" content="Premium Sellable Website Template for Indonesian Freelancers & Creative Professionals.">
+  <meta property="og:title" content="Freelancer Portfolio Template">
+  <meta property="og:description" content="Premium Sellable Website Template for Indonesian Freelancers & Creative Professionals.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts Preconnect & Load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: 'var(--brand-bg)',
+            brandSurface: 'var(--brand-surface)',
+            brandSurfaceMuted: 'var(--brand-surface-muted)',
+            brandAccent: 'var(--brand-accent)',
+            brandAccentDark: 'var(--brand-accent-dark)',
+            brandMutedText: 'var(--brand-muted-text)',
+            brandMutedTextLight: 'var(--brand-muted-text-light)',
+            brandBorder: 'var(--brand-border)',
+            brandBorderLight: 'var(--brand-border-light)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Core styles & Animations -->
+  <style>
+    :root {
+      --brand-bg: #0A0A0A;
+      --brand-surface: #111111;
+      --brand-surface-muted: #0D0D0D;
+      --brand-accent: #C8FF00;
+      --brand-accent-dark: #B2E200;
+      --brand-muted-text: rgba(255, 255, 255, 0.45);
+      --brand-muted-text-light: rgba(255, 255, 255, 0.65);
+      --brand-border: rgba(255, 255, 255, 0.08);
+      --brand-border-light: rgba(255, 255, 255, 0.12);
+      
+      --tech-grid-color: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Styling Dasar */
+    body {
+      background-color: var(--brand-bg);
+      color: #ffffff;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Technical grid background */
+    .tech-grid {
+      background-image: 
+        linear-gradient(var(--tech-grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--tech-grid-color) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transition: background-image 0.4s ease;
+    }
+
+    /* Accent Glow Shadow */
+    .accent-glow {
+      box-shadow: 0 0 30px rgba(200, 255, 0, 0.15);
+    }
+
+    /* Custom pill tag configuration */
+    .pill-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 12s linear infinite;
+    }
+
+    /* Custom Cursor (Desktop Only) */
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: #C8FF00;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-30%, -30%);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, border 0.3s;
+    }
+    #custom-cursor.hovering {
+      width: 36px;
+      height: 36px;
+      background-color: rgba(200, 255, 0, 0.15);
+      border: 1.5px solid #C8FF00;
+      box-shadow: 0 0 15px rgba(200, 255, 0, 0.2);
+    }
+
+    /* Animated underlining navigation links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #C8FF00;
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after, 
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Profile Photo Offset Overlap Effect */
+    .profile-photo-wrapper {
+      position: relative;
+    }
+    .profile-photo-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #C8FF00;
+      opacity: 0.25;
+      border-radius: 24px;
+      z-index: -1;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+    }
+    .profile-photo-wrapper:hover::after {
+      transform: translate(6px, 6px);
+      opacity: 0.6;
+    }
+
+    /* Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       LIGHT THEME (DYNAMIC OVERRIDES)
+       ========================================== */
+    body.light-theme {
+      --brand-bg: #FAF9F5;
+      --brand-surface: #ffffff;
+      --brand-surface-muted: #F3F1EC;
+      --brand-accent: #C8FF00;
+      --brand-accent-dark: #A5D100;
+      --brand-muted-text: rgba(10, 10, 10, 0.45);
+      --brand-muted-text-light: rgba(10, 10, 10, 0.65);
+      --brand-border: rgba(10, 10, 10, 0.08);
+      --brand-border-light: rgba(10, 10, 10, 0.14);
+      
+      --tech-grid-color: rgba(10, 10, 10, 0.04);
+      
+      color: #0A0A0A;
+    }
+
+    /* Force dark-mode elements to render beautifully in light mode */
+    body.light-theme .text-white,
+    body.light-theme h1,
+    body.light-theme h2,
+    body.light-theme h3,
+    body.light-theme h4,
+    body.light-theme h5,
+    body.light-theme #nav-brand-name,
+    body.light-theme #mobile-nav-panel a,
+    body.light-theme #footer-logo {
+      color: #0A0A0A !important;
+    }
+
+    /* Accent color text contrast adjustments */
+    body.light-theme .text-brandAccent {
+      color: #6C8E00 !important; /* Premium olive-lime for rich readable text */
+    }
+
+    /* Force transparent text layers to look perfect */
+    body.light-theme .text-white\/5 {
+      color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    /* Navigation & Panel backgrounds */
+    body.light-theme nav {
+      background-color: rgba(250, 249, 245, 0.8) !important;
+      border-color: rgba(10, 10, 10, 0.06) !important;
+    }
+
+    body.light-theme footer {
+      background-color: #F3F1EC !important;
+      border-color: rgba(10, 10, 10, 0.08) !important;
+    }
+
+    body.light-theme .bg-brandBg\/98 {
+      background-color: rgba(250, 249, 245, 0.98) !important;
+    }
+
+    /* Transparent border colors */
+    body.light-theme [class*="border-white/"],
+    body.light-theme [class*="border-white\\["] {
+      border-color: rgba(10, 10, 10, 0.08) !important;
+    }
+
+    /* Hamburger bars background */
+    body.light-theme #hamburger-line1,
+    body.light-theme #hamburger-line2,
+    body.light-theme #hamburger-line3 {
+      background-color: #0A0A0A !important;
+    }
+
+    /* Scroll Indicator Line */
+    body.light-theme .bg-white\/10 {
+      background-color: rgba(10, 10, 10, 0.08) !important;
+    }
+
+    /* Floating badges */
+    body.light-theme #open-to-work-badge {
+      background-color: rgba(16, 185, 129, 0.1) !important;
+      border-color: rgba(16, 185, 129, 0.2) !important;
+      color: #047857 !important;
+    }
+
+    body.light-theme .fixed.bottom-8.right-8 {
+      background-color: rgba(250, 249, 245, 0.7) !important;
+      border-color: rgba(0, 0, 0, 0.06) !important;
+    }
+
+    body.light-theme .fixed.bottom-8.right-8 text {
+      fill: #0A0A0A !important;
+    }
+
+    body.light-theme .fixed.bottom-8.right-8 svg {
+      opacity: 0.95 !important;
+    }
+
+    body.light-theme .pill-tag {
+      background: rgba(10, 10, 10, 0.04) !important;
+      border-color: rgba(10, 10, 10, 0.08) !important;
+      color: rgba(10, 10, 10, 0.6) !important;
+    }
+
+    body.light-theme .border-t.border-brandBorder {
+      border-color: rgba(10, 10, 10, 0.08) !important;
+    }
+
+    /* CTA buttons in light theme */
+    body.light-theme .bg-brandAccent {
+      background-color: #0A0A0A !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.15) !important;
+    }
+
+    body.light-theme .bg-brandAccent:hover {
+      background-color: #2A2A2A !important;
+    }
+
+    /* Profile overlapping box */
+    body.light-theme .profile-photo-wrapper::after {
+      border-color: #0A0A0A !important;
+    }
+
+    /* Hero Initial Animations on Dom Loaded */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Pulsing Active Dot */
+    @keyframes pulseSoft {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 0.8;
+        box-shadow: 0 0 8px 4px rgba(74, 222, 128, 0);
+      }
+    }
+    .pulse-dot {
+      animation: pulseSoft 2s infinite;
+    }
+
+    /* Clean Card Scale & Border Glow */
+    .service-card {
+      transition: border-color 0.4s, transform 0.4s, background-color 0.4s;
+    }
+    .service-card:hover {
+      border-color: rgba(200, 255, 0, 0.25);
+      transform: translateY(-6px);
+      background-color: #151515;
+    }
+
+    /* Custom Hide/Show Scrollbar for horizontal scrolling testimonies */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    /* Print-Specific Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      nav, footer, button, .cursor-element, #custom-cursor, .btn-primary, .btn-secondary, hr {
+        display: none !important;
+      }
+      .tech-grid {
+        background-image: none !important;
+      }
+      article, section {
+        page-break-inside: avoid;
+        color: #000000 !important;
+        background: transparent !important;
+        border-color: #ccc !important;
+      }
+      h1, h2, h3, p, span {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brandBg text-white font-sans antialiased tech-grid selection:bg-brandAccent/30 selection:text-white">
+
+  <!-- Custom Cursor (Disembunyikan pada layar sentuh / mobile lewat JS) -->
+  <div id="custom-cursor" class="hidden md:block"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/[0.04]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo / Name & Status -->
+      <div class="flex items-center gap-4">
+        <a href="#" class="font-display font-extrabold text-xl tracking-tight hover:opacity-80 transition-opacity" id="nav-brand-name">
+          <!-- Diisi otomatis oleh JS -->
+        </a>
+        
+        <!-- Open To work Badge -->
+        <div id="open-to-work-badge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span>Open to Work</span>
+        </div>
+      </div>
+
+      <!-- Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-widest uppercase mb-[-4px]">
+        <a href="#about" class="nav-link text-brandMutedText hover:text-white transition-colors duration-300">About</a>
+        <a href="#layanan" class="nav-link text-brandMutedText hover:text-white transition-colors duration-300">Layanan</a>
+        <a href="#proyek" class="nav-link text-brandMutedText hover:text-white transition-colors duration-300">Proyek</a>
+        <a href="#testimoni" class="nav-link text-brandMutedText hover:text-white transition-colors duration-300">Kata Mereka</a>
+        <a href="#kontak" class="nav-link text-brandMutedText hover:text-white transition-colors duration-300">Kontak</a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="mobile-menu-btn" class="flex md:hidden flex-col gap-1.5 p-2 focus:outline-none focus:ring-1 focus:ring-brandAccent/50 rounded" aria-label="Toggle Menu">
+        <span class="w-6 h-0.5 bg-white transition-all duration-300" id="hamburger-line1"></span>
+        <span class="w-6 h-0.5 bg-white transition-all duration-300" id="hamburger-line2"></span>
+        <span class="w-4 h-0.5 bg-white self-end transition-all duration-300" id="hamburger-line3"></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation Menu -->
+    <div id="mobile-nav-panel" class="hidden md:hidden fixed top-20 left-0 w-full bg-brandBg/98 backdrop-blur-2xl border-b border-brandBorder px-8 py-8 flex flex-col gap-6 text-center text-sm font-semibold tracking-wider uppercase transition-all duration-300">
+      <a href="#about" class="mobile-nav-link text-brandMutedText hover:text-white transition-colors duration-300 py-2">About</a>
+      <a href="#layanan" class="mobile-nav-link text-brandMutedText hover:text-white transition-colors duration-300 py-2">Layanan</a>
+      <a href="#proyek" class="mobile-nav-link text-brandMutedText hover:text-white transition-colors duration-300 py-2">Proyek</a>
+      <a href="#testimoni" class="mobile-nav-link text-brandMutedText hover:text-white transition-colors duration-300 py-2">Kata Mereka</a>
+      <a href="#kontak" class="mobile-nav-link text-brandMutedText hover:text-white transition-colors duration-300 py-2">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="hero" class="relative min-h-screen flex flex-col justify-between pt-36 pb-16 px-6 lg:px-12 max-w-7xl mx-auto w-full">
+    
+    <!-- Top tagline -->
+    <div class="reveal animate-fade-up" style="animation-delay: 100ms">
+      <span class="text-brandAccent uppercase tracking-[0.2em] text-[0.7rem] md:text-xs font-bold leading-none block mb-6 px-1 border-l-2 border-brandAccent pl-3" id="hero-tagline">
+        <!-- Diisi dinamis -->
+      </span>
+    </div>
+
+    <!-- Main Title & Bio & Stats CTA Block -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto">
+      
+      <!-- Copy info (Left / Centered) -->
+      <div class="lg:col-span-8 space-y-8">
+        <h1 class="font-display font-extrabold tracking-tight leading-[0.95] flex flex-col text-[clamp(2.75rem,8.5vw,7.5rem)]" id="hero-heading">
+          <span class="text-brandMutedText font-normal text-[0.45em] tracking-normal mb-1 block">Halo, Saya</span>
+          <span class="text-white drop-shadow-xl saturate-150" id="hero-config-name"></span>
+        </h1>
+        
+        <p class="text-brandMutedText font-light leading-relaxed max-w-xl text-base md:text-lg reveal animate-fade-up" style="animation-delay: 250ms" id="hero-bio">
+          <!-- Diisi dinamis -->
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-wrap gap-4 items-center pt-2 reveal animate-fade-up" style="animation-delay: 400ms">
+          <a href="#proyek" class="px-8 py-4 bg-brandAccent text-brandBg font-bold rounded-full hover:bg-brandAccentDark transition-all hover:scale-[1.03] duration-300 shadow-[0_12px_24px_-8px_rgba(200,255,0,0.3)] text-sm tracking-wide accent-glow">
+            Lihat Proyek Saya
+          </a>
+          <a href="#kontak" class="px-8 py-4 border border-white/20 hover:border-brandAccent text-white font-medium rounded-full hover:bg-white/[0.03] transition-all duration-300 text-sm tracking-wide">
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Floating Stats Card (Right panel) -->
+      <div class="lg:col-span-4 flex justify-end reveal animate-fade-up" style="animation-delay: 550ms">
+        <div class="bg-brandSurface border border-brandBorder p-8 rounded-2xl w-full max-w-sm relative overflow-hidden group">
+          <!-- Technical Grid Accent -->
+          <div class="absolute -right-12 -top-12 w-32 h-32 bg-brandAccent/5 blur-[80px] rounded-full pointer-events-none transition-all group-hover:scale-125 duration-700"></div>
+          
+          <h3 class="font-display font-bold text-xs uppercase tracking-widest text-brandMutedText mb-6 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-brandAccent rounded-full"></span>
+            Pencapaian Kunci
+          </h3>
+          
+          <div class="grid grid-cols-2 gap-x-6 gap-y-8" id="hero-stats-elements">
+            <!-- Diisi dinamis -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll hint decorator -->
+    <div class="reveal animate-fade-up flex items-center gap-3 text-[0.65rem] tracking-[0.25em] uppercase text-brandMutedText" style="animation-delay: 700ms">
+      <span class="w-12 h-[1px] bg-white/10"></span>
+      <span>Gulir untuk Menjelajahi</span>
+    </div>
+
+  </header>
+
+
+  <!-- DETAILS / ABOUT SECTION -->
+  <section id="about" class="py-24 md:py-32 border-t border-brandBorder relative overflow-hidden">
+    <!-- Technical overlay background circles -->
+    <div class="absolute inset-0 bg-brandBg tech-grid pointer-events-none opacity-20"></div>
+    <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-brandAccent/2 blur-[180px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+        
+        <!-- Left Side: Profile Image with offset accent box -->
+        <div class="w-full lg:w-[42%] flex justify-center reveal">
+          <div class="profile-photo-wrapper w-full max-w-[340px] md:max-w-[380px] aspect-[4/5] rounded-3xl overflow-hidden group cursor-none">
+            <img src="" alt="" id="about-profile-photo" class="w-full h-full object-cover rounded-3xl transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Right Side: Details and Stats -->
+        <div class="w-full lg:w-[58%] space-y-8 reveal">
+          <div>
+            <span class="text-brandAccent uppercase tracking-widest text-xs font-bold font-display block mb-3 pl-3 border-l pb-0.5 border-brandAccent">Tentang Saya</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight">Siapa Saya?</h2>
+          </div>
+
+          <div class="space-y-6 text-brandMutedTextLight font-light leading-relaxed text-base md:text-lg">
+            <p id="about-bio-paragraph-1">
+              <!-- Diisi dinamis dari bio -->
+            </p>
+            <p id="about-bio-paragraph-2">
+              Saya percaya bahwa produk digital dan brand yang sukses selalu berawal dari sebuah ide segar yang dieksekusi dengan presisi tinggi. Melalui kolaborasi erat dan riset mendalam, saya siap merealisasikan produk yang tidak hanya estetis di layar, tetapi juga membawa dampak positif dan konversi tinggi pada pertumbuhan bisnis Anda di pasar Indonesia.
+            </p>
+          </div>
+
+          <!-- Stats Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-t border-b border-brandBorder" id="about-stats-row">
+            <!-- Diisi dinamis -->
+          </div>
+
+          <!-- Download CV CTA -->
+          <div class="pt-2">
+            <a id="download-cv-btn" href="#" download class="flex items-center gap-3 px-6 py-3.5 border border-white/10 hover:border-brandAccent text-sm text-white rounded-xl hover:bg-white/[0.02] transition-all duration-300 group cursor-none">
+              <span>Unduh CV Profesional</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brandAccent group-hover:translate-y-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LAYANAN SECTION -->
+  <section id="layanan" class="py-24 md:py-32 bg-brandSurfaceMuted border-t border-b border-brandBorder relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <!-- Label & Giant Title grid layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-end mb-16 md:mb-24 reveal">
+        <div>
+          <span class="text-brandAccent uppercase tracking-widest text-xs font-bold font-display block mb-4" id="layanan-label">
+            Apa Yang Saya Tawarkan
+          </span>
+          <h2 class="text-5xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tighter leading-none text-white uppercase drop-shadow-xl select-none">
+            Layanan
+          </h2>
+        </div>
+        <div class="lg:pb-3">
+          <p class="text-brandMutedText max-w-md font-light leading-relaxed text-sm md:text-base">
+            Membantu bisnis, UMKM, dan perorangan beradaptasi dan tampil premium di era digital dengan standar kualitas agensi kelas dunia.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services List Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid-container">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS / PORTOFOLIO SECTION -->
+  <section id="proyek" class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+      <!-- Header Label & Title -->
+      <div class="mb-16 md:mb-24 reveal">
+        <span class="text-brandAccent uppercase tracking-widest text-xs font-bold font-display block mb-4">Galeri Kreatif Saya</span>
+        <h2 class="text-5xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tighter leading-none text-white uppercase drop-shadow-xl select-none">
+          Proyek
+        </h2>
+      </div>
+
+      <!-- Stacked list of spacious horizontal project blocks -->
+      <div class="space-y-16 md:space-y-24" id="projects-list-container">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimoni" class="py-24 md:py-32 bg-brandSurfaceMuted border-t border-b border-brandBorder relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <!-- Section Label & Title info -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 reveal">
+        <div>
+          <span class="text-brandAccent uppercase tracking-widest text-xs font-bold font-display block mb-3">Kolaborasi Berdampak</span>
+          <h2 class="text-3xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight">Kata Mereka</h2>
+        </div>
+        <p class="text-brandMutedText font-light text-sm md:text-base max-w-sm mt-4 md:mt-0 leading-relaxed">
+          Kutipan ulasan jujur dari founder bisnis, UMKM lokal, dan manajer produk di Indonesia.
+        </p>
+      </div>
+
+      <!-- Testimonials grid list / Horizontal scroll row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto scrollbar-hide py-2" id="testimonials-grid-container">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT / COLLABORATION SECTION -->
+  <section id="kontak" class="py-24 md:py-36 relative overflow-hidden">
+    <!-- Overlay Glow Circle background -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brandAccent/5 blur-[180px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-6 text-center space-y-10 relative z-10 reveal">
+      
+      <!-- Headline & Call to action tagline -->
+      <h2 class="text-4xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.05] text-white" id="contact-tagline">
+        <!-- Diisi dinamis -->
+      </h2>
+      
+      <p class="text-brandMutedTextLight font-light text-base md:text-lg max-w-lg mx-auto leading-relaxed">
+        Kirim pesan mengenai ide, visi, atau pertanyaan Anda. Saya sangat senang membantu Anda memulainya dan biasanya akan memberikan tanggapan komprehensif dalam kurun waktu 24 jam.
+      </p>
+
+      <!-- Center Dynamic Social Media Icons -->
+      <div class="flex flex-wrap justify-center items-center gap-4 py-8" id="social-circles-wrapper">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <!-- Direct Buttons CTA Panel -->
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4" id="contact-buttons-panel">
+        <!-- Diisi dinamis oleh JS (Kirim Email & WhatsApp) -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="py-12 border-t border-brandBorder bg-black">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      
+      <!-- Left Info: Logo/Brand Name -->
+      <div class="flex flex-col gap-1.5">
+        <span class="font-display font-black text-lg tracking-tight uppercase" id="footer-logo">
+          <!-- Diisi dinamis -->
+        </span>
+        <span class="text-[0.65rem] tracking-[0.15em] uppercase text-brandMutedText font-mono">
+          Freelance Portfolio
+        </span>
+      </div>
+
+      <!-- Center Info: Copyright Text -->
+      <p class="text-xs text-brandMutedText font-light" id="footer-copyright-text">
+        <!-- Diisi dinamis -->
+      </p>
+
+      <!-- Right Info: Creative Credit Tag & Theme Toggle -->
+      <div class="flex flex-col md:items-end items-center gap-3">
+        <!-- Theme Toggle Switch -->
+        <button id="theme-toggle" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 hover:border-brandAccent/40 bg-white/5 hover:bg-white/10 transition-all duration-300 text-xs font-semibold uppercase tracking-wider text-white" aria-label="Ganti Tema">
+          <span id="theme-toggle-icon" class="text-xs transition-transform duration-300">☀️</span>
+          <span id="theme-toggle-text">LIGHT MODE</span>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[0.65rem] tracking-wider text-brandMutedTextLight font-medium uppercase font-mono">
+            Dibuat untuk para kreator Indonesia
+          </span>
+          <span class="text-xs">🇮🇩</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Rotating circular badge ("Immersive UI" Theme Element) -->
+  <div class="fixed bottom-8 right-8 w-24 h-24 border border-[#C8FF00]/15 rounded-full hidden md:flex items-center justify-center animate-spin-slow z-40 bg-[#0A0A0A]/40 backdrop-blur-sm pointer-events-none">
+    <svg width="84" height="84" viewBox="0 0 100 100" class="opacity-80">
+       <defs><path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" /></defs>
+       <text font-size="9" font-weight="extrabold" fill="#C8FF00" letter-spacing="4">
+         <textPath href="#circlePath">WORK WITH ME • LET'S TALK • </textPath>
+       </text>
+    </svg>
+  </div>
+
+
+  <!-- ==========================================
+       EDITABLE CONFIGURATION BLOCK (BUYER EDITS ONLY)
+       ========================================== -->
+  <script>
+    /**
+     * INDONESIAN:
+     * Silakan ubah data di dalam object CONFIG di bawah ini untuk mempersonalisasi template portofolio kamu.
+     * Semua teks, layanan, prestasi, proyek, testimoni, dan link sosial media akan diperbarui secara otomatis.
+     * Tidak membutuhkan instalasi framework atau build step apa pun. Sangat praktis!
+     * 
+     * ENGLISH:
+     * Please customize the values inside the CONFIG object below to personalize your portfolio template.
+     * Everything—including texts, features, metrics, design works, testimonies, and social circles—updates immediately.
+     * Zero setup steps or framework compilers are required. Enjoy!
+     */
+    const CONFIG = {
+      // === INFORMASI PRIBADI ===
+      name: "Budi Santoso",                          // Nama lengkap kamu
+      tagline: "UI/UX Designer & Brand Strategist",  // Deskripsi singkat profesi
+      location: "Jakarta, Indonesia",                // Kota & negara
+      bio: "Saya seorang desainer dengan pengalaman 4+ tahun membantu brand lokal tampil profesional dan berkesan. Saya percaya desain yang baik bukan hanya soal estetika, tapi juga soal hasil nyata untuk bisnis kamu.",
+      availableForWork: true,                        // true = tampilkan badge "Open to Work"
+
+      // === FOTO PROFIL ===
+      // Ganti URL di bawah dengan link foto profil kamu (bisa dari Google Drive, Imgur, Unsplash, dll)
+      profilePhoto: "assets/profile.jpg",
+      cvLink: "assets/cv-template.pdf",                 // Tautan ke file CV / resume Anda (bisa berupa .pdf, .docx, dll)
+
+      // === KONTAK & SOSIAL MEDIA ===
+      // Isi username/nomor/email kamu. Kosongkan ("") untuk menghapus / menyembunyikan lingkaran link sosial media tersebut.
+      email: "budi@email.com",                       // Alamat email aktif
+      whatsapp: "6281234567890",                     // Nomor WA dengan kode negara, TANPA tanda + (contoh: 62812345...)
+      instagram: "budisantoso.design",               // Username Instagram pribadi (tanpa karakter @)
+      linkedin: "budisantoso",                       // Username LinkedIn kamu (bagian paling akhir profil URL Anda)
+      twitter: "budisantoso_",                       // Username Twitter/X (tanpa karakter @)
+      dribbble: "budisantoso",                       // Username platform Dribbble Anda
+      behance: "budisantoso",                        // Username platform Behance Anda
+
+      // === STATISTIK / ANGKA PENCAPAIAN ===
+      stats: [
+        { number: "4+",  label: "Tahun Pengalaman" },
+        { number: "60+", label: "Proyek Selesai" },
+        { number: "35+", label: "Klien Puas" },
+        { number: "12",  label: "Penghargaan" },
+      ],
+
+      // === LAYANAN YANG DITAWARKAN ===
+      // Maksimal 6 layanan direkomendasikan. Hapus atau tambah item sesuai preferensi pekerjaan kamu.
+      services: [
+        {
+          icon: "✦",
+          name: "UI/UX Design",
+          description: "Desain antarmuka yang intuitif dan pengalaman pengguna yang menyenangkan untuk aplikasi mobile dan web pintar."
+        },
+        {
+          icon: "◈",
+          name: "Brand Identity",
+          description: "Membangun identitas visual yang konsisten dan berkesan mulai dari logo kreatif hingga brand guideline lengkap."
+        },
+        {
+          icon: "⬡",
+          name: "Web Design",
+          description: "Desain website modern yang responsif, cepat, dan berfokus optimal pada konversi leads untuk bisnis kamu."
+        },
+        {
+          icon: "◎",
+          name: "Pitch Deck",
+          description: "Presentasi bisnis yang profesional dan persuasif untuk memukau investor, klien potensial, atau mitra kerja."
+        },
+        {
+          icon: "⟡",
+          name: "Social Media Kit",
+          description: "Paket template konten visual media sosial berkualitas tinggi yang setia pada karakter identitas brand kamu."
+        },
+        {
+          icon: "◇",
+          name: "Konsultasi Desain",
+          description: "Sesi konsultasi intensif 1-on-1 untuk membantu kamu mengambil keputusan desain teknis & konseptual yang tepat."
+        },
+      ],
+
+      // === PROYEK / PORTOFOLIO / STUDI KASUS ===
+      // Tambah atau hapus proyek sesuai karir kamu. Pastikan image URL mengarah ke aset resolusi tinggi.
+      projects: [
+        {
+          number: "01",
+          name: "Warung Kopi Nusantara",
+          category: "Brand Identity",
+          year: "2024",
+          description: "Rebranding lengkap untuk jaringan kafe lokal Indonesia — dari logo, kemasan produk, hingga standar panduan desain interior. Hasil: pertumbuhan pelanggan meningkat hingga 40% dalam 3 bulan pertama setelah publikasi.",
+          tags: ["Branding", "Packaging", "Signage", "Kopi Lokal"],
+          image: "assets/project1.jpg",
+          projectLink: "https://example.com/kopi-nusantara", // Tautan ke rancangan/website langsung pembeli
+          caseStudyLink: "assets/case-study-template.html"   // Tautan file studi kasus (pdf/blog/html)
+        },
+        {
+          number: "02",
+          name: "Fintech App — DanaKu",
+          category: "UI/UX Design",
+          year: "2024",
+          description: "Desain ulang antarmuka aplikasi keuangan mobile untuk menyasar segmen mikro UMKM di pelosok Indonesia. Fokus pengujian menyeluruh pada navigasi esensial dan kemudahan bagi pengguna non-teknis.",
+          tags: ["Mobile App", "Fintech", "UX Research", "Figma"],
+          image: "assets/project2.jpg",
+          projectLink: "https://example.com/danaku-figma",   // Tautan ke rancangan/website langsung pembeli
+          caseStudyLink: "assets/case-study-template.html"   // Tautan file studi kasus (pdf/blog/html)
+        },
+        {
+          number: "03",
+          name: "E-commerce — Tenun Asli",
+          category: "Web Design",
+          year: "2023",
+          description: "Pembuatan website katalog interaktif untuk pengrajin kain tenun tradisional di Nusa Tenggara Timur. Mengawinkan estetika visual lokal berciri seni budaya dengan pengalaman e-commerce modern yang mulus.",
+          tags: ["E-commerce", "Web Design", "Local Craft", "Responsif"],
+          image: "assets/project3.jpg",
+          projectLink: "https://example.com/tenun-asli",       // Tautan ke rancangan/website langsung pembeli
+          caseStudyLink: "assets/case-study-template.html"   // Tautan file studi kasus (pdf/blog/html)
+        },
+      ],
+
+      // === TESTIMONI KLIEN SEMENTARA ===
+      testimonials: [
+        {
+          name: "Rina Kusuma",
+          role: "CEO, Warung Kopi Nusantara",
+          text: "Hasil rebranding yang dikerjakan sangat memuaskan dan jauh melampaui ekspektasi dewan direksi kami. Citra brand kami sekarang terlihat jauh lebih profesional dan memikat pelanggan milenial berkualitas tinggi.",
+          avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face"
+        },
+        {
+          name: "Dimas Arief",
+          role: "Product Manager, DanaKu",
+          text: "Beliau memiliki proses kerja yang rapi, terstruktur, serta hasil desain visual yang sangat bersih. Skor kepuasan kepuasan operasional (CSAT) pengguna kami naik dari 3.2 ke 4.7 secara signifikan setelah implementasi redesign.",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face"
+        },
+        {
+          name: "Siti Nurhaliza",
+          role: "Founder, Tenun Asli",
+          text: "Sangat memahami keunikan karakter kriya lokal Indonesia. Hasil garapan websitenya tidak hanya indah secara artistik, melainkan juga menaikkan total volume konversi transaksi penjualan digital kami hingga 3 kali lipat.",
+          avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop&crop=face"
+        },
+      ],
+
+      // === FOOTER / PENUTUP ===
+      footerTagline: "Mari buat sesuatu yang luar biasa bersama.",
+      copyright: "© 2026 Budi Santoso. Dibuat dengan penuh dedikasi di Jakarta Indonesia.",
+    };
+  </script>
+
+  <!-- ==========================================
+       CORE ENGINE SCRIPT (INLINE JAVASCRIPT LOGIC)
+       ========================================== -->
+  <script>
+    // SVG Icons Storage
+    const SVGS = {
+      email: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      whatsapp: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      instagram: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+      linkedin: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
+      twitter: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>`,
+      dribbble: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.15-.49-7.14-.15-11.4 3.42"/></svg>`,
+      behance: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9a3 3 0 0 0-3-3H4v6h5a3 3 0 0 0 3-3zm0 5.5a3 3 0 0 0-3-3H4v6h5a3 3 0 0 0 3-3zM21 9h-6m6 3h-6c0 2 1.5 3 3 3s3-1 3-3z"/></svg>`,
+    };
+
+    /**
+     * Build standard filtered list of available social links configured by customer.
+     */
+    function buildSocialLinks() {
+      const socials = [
+        { key: 'email',     url: `mailto:${CONFIG.email}`,                          icon: SVGS.email,     label: 'Email' },
+        { key: 'whatsapp',  url: `https://wa.me/${CONFIG.whatsapp}`,                icon: SVGS.whatsapp,  label: 'WhatsApp' },
+        { key: 'instagram', url: `https://instagram.com/${CONFIG.instagram}`,       icon: SVGS.instagram, label: 'Instagram' },
+        { key: 'linkedin',  url: `https://linkedin.com/in/${CONFIG.linkedin}`,      icon: SVGS.linkedin,  label: 'LinkedIn' },
+        { key: 'twitter',   url: `https://twitter.com/${CONFIG.twitter}`,           icon: SVGS.twitter,   label: 'Twitter/X' },
+        { key: 'dribbble',  url: `https://dribbble.com/${CONFIG.dribbble}`,         icon: SVGS.dribbble,  label: 'Dribbble' },
+        { key: 'behance',   url: `https://behance.net/${CONFIG.behance}`,           icon: SVGS.behance,   label: 'Behance' },
+      ];
+      return socials.filter(s => CONFIG[s.key] && CONFIG[s.key] !== '');
+    }
+
+    /**
+     * Initialize app state and render elements completely.
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSEO();
+      renderNavbar();
+      renderHero();
+      renderAbout();
+      renderServices();
+      renderProjects();
+      renderTestimonials();
+      renderContact();
+      renderFooter();
+      
+      // Secondary init steps
+      initScrollSpy();
+      initScrollRevealAnimation();
+      setupInteractiveCursor();
+      setupMenuToggle();
+      initThemeToggle();
+    });
+
+    /**
+     * Update title and metadata elements
+     */
+    function renderSEO() {
+      document.title = `${CONFIG.name} | ${CONFIG.tagline}`;
+      
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", CONFIG.bio);
+      
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute("content", `${CONFIG.name} Portfolio`);
+      
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute("content", CONFIG.bio);
+
+      const ogImage = document.querySelector('meta[property="og:image"]');
+      if (ogImage && CONFIG.profilePhoto) ogImage.setAttribute("content", CONFIG.profilePhoto);
+    }
+
+    /**
+     * Render navigation components
+     */
+    function renderNavbar() {
+      // Set Name Logo
+      const navBrand = document.getElementById("nav-brand-name");
+      if (navBrand) navBrand.textContent = CONFIG.name;
+
+      // Handle Work status Badge availability
+      const otWork = document.getElementById("open-to-work-badge");
+      if (otWork) {
+        if (CONFIG.availableForWork) {
+          otWork.classList.remove("hidden");
+          otWork.classList.add("flex");
+        } else {
+          otWork.classList.add("hidden");
+          otWork.classList.remove("flex");
+        }
+      }
+
+      // Handle Navbar style changes on scroll > 20px
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (nav) {
+          if (window.scrollY > 20) {
+            nav.classList.add("bg-brandBg/90", "backdrop-blur-xl", "py-2", "shadow-lg");
+            nav.classList.remove("border-b", "border-white/[0.04]");
+          } else {
+            nav.classList.remove("bg-brandBg/90", "backdrop-blur-xl", "py-2", "shadow-lg");
+            nav.classList.add("border-b", "border-white/[0.04]");
+          }
+        }
+      });
+    }
+
+    /**
+     * Render Hero banner contents
+     */
+    function renderHero() {
+      document.getElementById("hero-tagline").textContent = CONFIG.tagline;
+      document.getElementById("hero-config-name").textContent = CONFIG.name;
+      document.getElementById("hero-bio").textContent = CONFIG.bio;
+
+      // Inject Achievements list in floating card
+      const statsGrid = document.getElementById("hero-stats-elements");
+      if (statsGrid && CONFIG.stats) {
+        statsGrid.innerHTML = CONFIG.stats.map(stat => `
+          <div class="hover:translate-x-1 transition-transform duration-300">
+            <h4 class="font-display font-extrabold text-2xl lg:text-3xl text-brandAccent">${stat.number}</h4>
+            <p class="text-[0.68rem] uppercase font-semibold text-brandMutedTextLight tracking-wider mt-1">${stat.label}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    /**
+     * Render Personal Info and Biography
+     */
+    function renderAbout() {
+      const imgElem = document.getElementById("about-profile-photo");
+      if (imgElem) {
+        imgElem.src = CONFIG.profilePhoto;
+        imgElem.alt = `${CONFIG.name} profile image`;
+      }
+
+      const bio1 = document.getElementById("about-bio-paragraph-1");
+      if (bio1) bio1.textContent = CONFIG.bio;
+
+      // Build Horizontal row stats
+      const statsRow = document.getElementById("about-stats-row");
+      if (statsRow && CONFIG.stats) {
+        statsRow.innerHTML = CONFIG.stats.map(stat => `
+          <div class="space-y-1">
+            <span class="text-2xl md:text-3xl font-display font-extrabold text-brandAccent block">${stat.number}</span>
+            <span class="text-xs text-brandMutedText block font-medium leading-tight">${stat.label}</span>
+          </div>
+        `).join("");
+      }
+
+      // Hook CV download button link
+      const downloadBtn = document.getElementById("download-cv-btn");
+      if (downloadBtn) {
+        if (CONFIG.cvLink) {
+          downloadBtn.href = CONFIG.cvLink;
+          // Set dynamic personalized download file name based on custom name in config
+          const formattedName = CONFIG.name.trim().replace(/\s+/g, '-');
+          downloadBtn.setAttribute("download", `CV-${formattedName}`);
+        } else {
+          downloadBtn.style.display = "none"; // Hide button if no CV configured
+        }
+      }
+    }
+
+    /**
+     * Render Service Items Grid and hover card bindings
+     */
+    function renderServices() {
+      const container = document.getElementById("services-grid-container");
+      if (container && CONFIG.services) {
+        container.innerHTML = CONFIG.services.map((srv, idx) => `
+          <div class="service-card reveal bg-brandSurface border border-brandBorder p-8 rounded-2xl flex flex-col items-start gap-4" style="transition-delay: ${idx * 80}ms">
+            <div class="w-12 h-12 rounded-xl bg-brandAccent/10 border border-brandAccent/20 flex items-center justify-center text-2xl font-extrabold text-brandAccent mb-2">
+              ${srv.icon}
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">${srv.name}</h3>
+            <p class="text-brandMutedTextLight text-xs md:text-sm font-light leading-relaxed">${srv.description}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    /**
+     * Render Project Showcase Cards List
+     */
+    function renderProjects() {
+      const container = document.getElementById("projects-list-container");
+      if (container && CONFIG.projects) {
+        container.innerHTML = CONFIG.projects.map((proj, idx) => {
+          const tagPills = proj.tags.map(t => `
+            <span class="pill-tag inline-block">${t}</span>
+          `).join("");
+
+          const projectUrl = proj.projectLink || proj.link || "#";
+          const caseStudyUrl = proj.caseStudyLink || proj.link || "#";
+
+          return `
+            <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 ${idx !== 0 ? 'border-t border-brandBorder' : ''}">
+              
+              <!-- Project Image Container (Left/Main screen) -->
+              <div class="lg:col-span-7 overflow-hidden rounded-2xl aspect-[16/10] bg-brandSurface border border-brandBorder group relative cursor-none">
+                <a href="${projectUrl}" target="_blank" rel="noopener noreferrer">
+                  <img src="${proj.image}" alt="${proj.name} - ${proj.category}" class="w-full h-full object-cover rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+                  <!-- Hover Overlay mask -->
+                  <div class="absolute inset-0 bg-brandBg/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="px-5 py-2.5 bg-brandAccent text-brandBg text-xs uppercase font-extrabold tracking-widest rounded-full shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                      Buka Demo Proyek
+                    </span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Project Metadata Info content details (Right side) -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="flex items-end justify-between">
+                  <span class="font-display font-black text-6xl md:text-7xl text-white/5 leading-none select-none">${proj.number}</span>
+                  <span class="font-mono text-xs md:text-sm font-medium tracking-wider text-brandAccent" style="letter-spacing: 0.1em">${proj.category}</span>
+                </div>
+
+                <div class="space-y-3">
+                  <h3 class="text-2xl md:text-3xl font-display font-extrabold text-white hover:text-brandAccent transition-colors duration-300">
+                    <a href="${projectUrl}" target="_blank" rel="noopener noreferrer">${proj.name}</a>
+                  </h3>
+                  <div class="text-[0.68rem] tracking-widest uppercase font-mono text-brandMutedText mb-2">Tahun Rilis: ${proj.year}</div>
+                  <p class="text-brandMutedTextLight font-light text-xs md:text-sm leading-relaxed">${proj.description}</p>
+                </div>
+
+                <!-- Custom Tags -->
+                <div class="flex flex-wrap gap-2 pt-2">
+                  ${tagPills}
+                </div>
+
+                <!-- Action Buttons: Open Project & Case Study -->
+                <div class="pt-2 flex flex-wrap gap-6 items-center">
+                  <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-brandAccent group transition-colors duration-300" style="letter-spacing: 0.08em">
+                    <span>BUKA PROYEK</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+
+                  <a href="${caseStudyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brandAccent group transition-colors duration-300" style="letter-spacing: 0.08em">
+                    <span>LIHAT STUDI KASUS</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /**
+     * Render Customer Testimonials List
+     */
+    function renderTestimonials() {
+      const container = document.getElementById("testimonials-grid-container");
+      if (container && CONFIG.testimonials) {
+        container.innerHTML = CONFIG.testimonials.map((test, idx) => `
+          <div class="reveal bg-brandSurface border border-brandBorder p-8 rounded-2xl flex flex-col justify-between items-start gap-8 min-w-[280px]" style="transition-delay: ${idx * 100}ms">
+            <div class="space-y-4">
+              <!-- Big styling double quote element -->
+              <span class="text-brandAccent leading-none select-none font-display text-4xl block h-4">“</span>
+              <p class="text-brandMutedTextLight font-light text-xs md:text-sm leading-relaxed italic">
+                ${test.text}
+              </p>
+            </div>
+
+            <!-- Profile Info footer bottom card section -->
+            <div class="flex items-center gap-3 pt-4 border-t border-brandBorder w-full">
+              <img src="${test.avatar}" alt="${test.name}" class="w-10 h-10 rounded-full object-cover border border-white/10" loading="lazy">
+              <div class="flex flex-col">
+                <span class="font-display font-bold text-xs md:text-sm text-white">${test.name}</span>
+                <span class="text-[0.65rem] text-brandMutedText tracking-wide">${test.role}</span>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    /**
+     * Set up Contact elements & social circles row
+     */
+    function renderContact() {
+      const heading = document.getElementById("contact-tagline");
+      if (heading) heading.textContent = CONFIG.footerTagline;
+
+      const circlesWrapper = document.getElementById("social-circles-wrapper");
+      if (circlesWrapper) {
+        const socialList = buildSocialLinks();
+        circlesWrapper.innerHTML = socialList.map(s => `
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-brandSurface border border-brandBorder/80 hover:border-brandAccent flex items-center justify-center text-brandMutedTextLight hover:text-brandBg hover:bg-brandAccent transition-all duration-300 transform hover:scale-110 group shadow-md" title="${s.label}">
+            ${s.icon}
+          </a>
+        `).join("");
+      }
+
+      // Large Direct action call buttons CTA panel
+      const btnPanel = document.getElementById("contact-buttons-panel");
+      if (btnPanel) {
+        let contentHtml = "";
+        
+        // Email Button (Always visible since mailto link is expected)
+        if (CONFIG.email) {
+          contentHtml += `
+            <a href="mailto:${CONFIG.email}" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-brandAccent text-brandBg font-bold rounded-full hover:bg-brandAccentDark transition-all duration-300 transform hover:scale-[1.02] shadow-[0_12px_24px_-8px_rgba(200,255,0,0.35)] text-center text-sm tracking-wide">
+              Kirim Email Sekarang
+            </a>
+          `;
+        }
+
+        // Optional Whatsapp Outlined button
+        if (CONFIG.whatsapp) {
+          contentHtml += `
+            <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-4 border border-white/15 hover:border-green-500 text-white font-semibold rounded-full hover:bg-emerald-500/5 transition-all duration-300 text-center text-sm tracking-wide flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Chat via WhatsApp
+            </a>
+          `;
+        }
+
+        btnPanel.innerHTML = contentHtml;
+      }
+    }
+
+    /**
+     * Render Footer details
+     */
+    function renderFooter() {
+      const footerLogo = document.getElementById("footer-logo");
+      if (footerLogo) footerLogo.textContent = CONFIG.name;
+
+      const cpText = document.getElementById("footer-copyright-text");
+      if (cpText) cpText.innerHTML = CONFIG.copyright;
+    }
+
+    /**
+     * Detect scrolling triggers to set navigation classes active automatically (Throttled with requestAnimationFrame)
+     */
+    function initScrollSpy() {
+      const sections = document.querySelectorAll("section, header");
+      const navLinks = document.querySelectorAll(".nav-link");
+      let isScrolling = false;
+
+      function checkScroll() {
+        let currentSectionId = "";
+        const scrollY = window.scrollY;
+        
+        sections.forEach(sec => {
+          const sectionTop = sec.offsetTop;
+          if (scrollY >= (sectionTop - 180)) {
+            currentSectionId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(link => {
+          if (link.getAttribute("href") === `#${currentSectionId}`) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+
+        isScrolling = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!isScrolling) {
+          window.requestAnimationFrame(checkScroll);
+          isScrolling = true;
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * Set up IntersectionObserver transitions for scroll trigger highlights 
+     */
+    function initScrollRevealAnimation() {
+      const revealElements = document.querySelectorAll(".reveal");
+      
+      const observer = new IntersectionObserver((entries, self) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            self.unobserve(entry.target); // Trigger animation once
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+
+      revealElements.forEach(item => {
+        observer.observe(item);
+      });
+    }
+
+    /**
+     * Smooth lag custom cursor render engine (runs requestAnimationFrame with event delegation)
+     */
+    function setupInteractiveCursor() {
+      const cursor = document.getElementById("custom-cursor");
+      if (!cursor) return;
+
+      let currentX = 0, currentY = 0;
+      let targetX = 0, targetY = 0;
+      let isAnimating = false;
+
+      // Listen for mousemove
+      window.addEventListener("mousemove", (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!isAnimating) {
+          isAnimating = true;
+          requestAnimationFrame(frame);
+        }
+      }, { passive: true });
+
+      // Cursor lag interpolation loop
+      function frame() {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+        
+        cursor.style.transform = `translate3d(${currentX - 4}px, ${currentY - 4}px, 0)`;
+        
+        // Only keep looping the animation frame if we haven't converged to reduce CPU cycles
+        if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+          requestAnimationFrame(frame);
+        } else {
+          isAnimating = false;
+        }
+      }
+
+      // Event delegation for optimal O(1) hover status checking
+      document.body.addEventListener("mouseover", (e) => {
+        const target = e.target.closest("a, button, input, [role='button'], .service-card, .profile-photo-wrapper");
+        if (target) {
+          cursor.classList.add("hovering");
+        }
+      }, { passive: true });
+
+      document.body.addEventListener("mouseout", (e) => {
+        const target = e.target.closest("a, button, input, [role='button'], .service-card, .profile-photo-wrapper");
+        if (target) {
+          cursor.classList.remove("hovering");
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * Set up Mobile Expandable navigation toggle callbacks
+     */
+    function setupMenuToggle() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const panel = document.getElementById("mobile-nav-panel");
+      
+      const line1 = document.getElementById("hamburger-line1");
+      const line2 = document.getElementById("hamburger-line2");
+      const line3 = document.getElementById("hamburger-line3");
+
+      if (!btn || !panel) return;
+
+      btn.addEventListener("click", () => {
+        const isHidden = panel.classList.contains("hidden");
+        if (isHidden) {
+          panel.classList.remove("hidden");
+          // Transform hamburger paths to X
+          line1.style.transform = "rotate(45deg) translate(6px, 6px)";
+          line2.style.opacity = "0";
+          line3.style.width = "24px";
+          line3.style.transform = "rotate(-45deg) translate(5px, -5px)";
+        } else {
+          closeMenu();
+        }
+      });
+
+      // Close mobile panel on clicking anchor links
+      const links = document.querySelectorAll(".mobile-nav-link");
+      links.forEach(l => {
+        l.addEventListener("click", closeMenu);
+      });
+
+      function closeMenu() {
+        panel.classList.add("hidden");
+        line1.style.transform = "none";
+        line2.style.opacity = "1";
+        line3.style.width = "16px";
+        line3.style.transform = "none";
+      }
+    }
+
+    /**
+     * Set up dynamic theme toggler (Dark vs Light theme) with localStorage persistence.
+     */
+    function initThemeToggle() {
+      const toggleBtn = document.getElementById("theme-toggle");
+      const toggleIcon = document.getElementById("theme-toggle-icon");
+      const toggleText = document.getElementById("theme-toggle-text");
+      
+      if (!toggleBtn || !toggleIcon || !toggleText) return;
+
+      // Apply initial state eagerly before DOM fully loads (to avoid flash, although it is called in DOMContentLoaded here)
+      const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+      
+      if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+        toggleIcon.textContent = "🌙";
+        toggleText.textContent = "DARK MODE";
+      } else {
+        document.body.classList.remove("light-theme");
+        toggleIcon.textContent = "☀️";
+        toggleText.textContent = "LIGHT MODE";
+      }
+
+      // Event listener for theme switching
+      toggleBtn.addEventListener("click", () => {
+        const isCurrentlyLight = document.body.classList.contains("light-theme");
+        if (isCurrentlyLight) {
+          // Switch to Dark
+          document.body.classList.remove("light-theme");
+          localStorage.setItem("portfolio-theme", "dark");
+          toggleIcon.textContent = "☀️";
+          toggleText.textContent = "LIGHT MODE";
+          toggleIcon.style.transform = "scale(1.3) rotate(360deg)";
+          setTimeout(() => toggleIcon.style.transform = "none", 300);
+        } else {
+          // Switch to Light
+          document.body.classList.add("light-theme");
+          localStorage.setItem("portfolio-theme", "light");
+          toggleIcon.textContent = "🌙";
+          toggleText.textContent = "DARK MODE";
+          toggleIcon.style.transform = "scale(1.3) rotate(-360deg)";
+          setTimeout(() => toggleIcon.style.transform = "none", 300);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

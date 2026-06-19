@@ -1,0 +1,6 @@
+{
+  "name": "Portfolio Website Template",
+  "description": "A dark, premium, and creative portfolio website template crafted for Indonesian freelancers and professional workers with simple config-based customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
